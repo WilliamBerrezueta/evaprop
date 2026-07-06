@@ -19,27 +19,26 @@ public class App {
         personas.add(new Persona("Ana Torres", 35));
         personas.add(new Persona("Pedro Castillo", 65));
 
-        // ==========================
-        // MÉTODO A
-        // ==========================
-        System.out.println("===== MÉTODO A =====");
-        System.out.println("Personas con edad mayor o igual a 20:");
+        System.out.println();
+        System.out.println("=========Metodo A =========");
+        System.out.println("Umbral 20");
 
-        Set<Persona> resultado = controller.filtrarPersona(personas, 20);
+        Set<Persona> resultado = controller.filtrarYOrdenar(personas, 20);
 
         for (Persona persona : resultado) {
+            
             System.out.println(persona);
         }
 
-        // ==========================
-        // MÉTODO B
-        // ==========================
-        System.out.println("\n===== MÉTODO B =====");
+        System.out.println();
+        System.out.println("=========Metodo B=========");
 
-        Map<String, Set<String>> mapa = controller.agruparPorEdad(personas);
+        Map<String, Set<String>> mapa = controller.agruparPorRangoEdad(personas);
 
-        for (Map.Entry<String, Set<String>> entry : mapa.entrySet()) {
-            System.out.println(entry.getKey() + " -> " + entry.getValue());
+        for (Map.Entry<String, Set<String>> rEntry : mapa.entrySet()) {
+
+            System.out.println(rEntry.getKey() + " -> " + rEntry.getValue());
+            
         }
     }
 }
